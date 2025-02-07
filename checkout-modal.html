@@ -1,0 +1,248 @@
+<div class="checkout">
+  <img
+    onclick="closeCheckout()"
+    class="checkout-close-btn"
+    src="./assets/images/close-btn.png"
+    alt="close-btn"
+  />
+  <!-- <div id="overlay" class="overlay"></div> -->
+  <div class="checkout-left">
+    <div class="checkout-left-div">
+      <div class="top-left">
+        <p class="det-txt">Cart Details</p>
+        <p class="empty-cart-btn",  id="empty-cart-btn" onclick="clearCart()">
+          <img src="./assets/images/delete-icon.svg" alt="icon" /><span
+            >Empty Cart</span
+          >
+        </p>
+      </div>
+
+      <div id="cart" class="cart"></div>
+
+      <div class="calc">
+        <h3 class="calc-header">Payment Details</h3>
+        <div>
+          <p class="co-first">Order</p>
+          <p class="co-second">
+            <span id="currency-symbol">$</span
+            ><span id="gross-total-cost">1000</span>
+          </p>
+        </div>
+
+        <div>
+          <p class="co-third">Delivery Fee</p>
+          <p class="co-fourth" id="delivery-fee">Free</p>
+        </div>
+
+        <div>
+          <p class="co-fifth">Total</p>
+          <p class="co-sixth">
+            <span id="currency-symbol">$</span
+            ><span id="net-total-cost">1000</span>
+          </p>
+        </div>
+      </div>
+      <div class="coupon-div">
+        <h4>Do you have a coupon code?</h4>
+        <div class="enter-coupon-and-apply">
+          <input class="enter-coupon" placeholder="Discount Code" type="text" />
+          <button class="apply-coupon">Apply</button>
+        </div>
+      </div>
+      <a class="continue-shopping" href="./index.html#productsSection"
+        >Continue Shopping</a
+      >
+    </div>
+  </div>
+
+  <div id="checkout-right" , class="checkout-right">
+    <form class="billing-info" id="billing-info">
+      <h1 id="billing-title-txt">Payment Information</h1>
+      <!-- <label id="flabel" for="fname">First Name</label> -->
+      <input
+        oninput="detectKeyDown(event)"
+        type="text"
+        id="fname"
+        name="fname"
+        placeholder="First name"
+      />
+
+      <!-- <label id="llabel" for="lname">Last Name</label> -->
+      <input
+        oninput="detectKeyDown(event)"
+        type="text"
+        id="lname"
+        name="lname"
+        placeholder="Last name"
+        required
+      />
+
+      <!-- <label id="email-label" for="email">Email</label> -->
+      <input
+        type="email"
+        id="email"
+        name="email"
+        placeholder="Enter email address"
+        autocomplete="email"
+        oninput="detectKeyDown(event)"
+        required
+      />
+
+      <div class="payment-section" id="payment">
+        <div class="payment-title">Payment Method</div>
+        <!-- <select id="payment-options" name="payment-option" required disabled>
+                <option value="">Select Payment Method</option>
+              </select> -->
+        <div class="checkout-payment-methods" id="checkout-payment-methods">
+          <div class="payment-options active" id="payment-options">
+            Payment Options
+          </div>
+          <div class="select-options"></div>
+        </div>
+        <div id="validationMessage" class="validation-message"></div>
+      </div>
+
+      <h1 class="shipping-txt">Shipping Information</h1>
+      <!-- <label id="address-label" for="address">Shipping Information</label> -->
+      <textarea
+        oninput="detectKeyDown(event)"
+        id="address"
+        name="address"
+        placeholder="Enter shipping address"
+        autocomplete="address"
+        required
+      ></textarea>
+
+      <!-- <label id="country-label" for="country">Country</label> -->
+      <select
+        oninput="detectKeyDown(event)"
+        id="country"
+        name="country"
+        placeholder="country"
+        autocomplete="country"
+        required
+      >
+        <option value="">Country</option>
+      </select>
+
+      <!-- <label id="region-label" for="region">Region/State</label> -->
+      <select
+        oninput="detectKeyDown(event)"
+        id="region"
+        name="region"
+        placeholder="Region/State"
+        autocomplete="region"
+        required
+        disabled
+      >
+        <option value="">State/Region</option>
+      </select>
+
+      <!-- <label id="city-label" for="city">City</label> -->
+      <select
+        oninput="detectKeyDown(event)"
+        id="city"
+        name="city"
+        placeholder="City"
+        required
+        disabled
+      >
+        <option value="">City</option>
+      </select>
+    </form>
+    <button id="checkout-s-btn" class="checkout-s-btn">Pay Now</button>
+    <div class="agree-to-terms-of-service">
+      <p>
+        By checking out you agree with our Terms of Service and confirm that you
+        have read our Privacy Policy. You can cancel recurring payment at any
+        time
+      </p>
+      <div>
+        <p class="money-back-timer">
+          <img src="./assets/images/timer-icon.svg" alt="icon" /><span
+            >30-Days Money Back Guarantee</span
+          >
+        </p>
+        <p class="encrypted-assurance-notice">
+          <img src="./assets/images/lock-icon.svg" alt="icon" /><span
+            >Encrypted And Secured Payment</span
+          >
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- <div id="overlay" class="overlay"></div> -->
+  <div id="checkout-btn-popup" class="checkout-btn-popup">
+    <img src="./assets/images/popup-gd-icon.png" alt="check-icon" />
+    <p class="first-p">Your Order has been placed successfully</p>
+    <p class="second-p">Contact Vendor to negotiate delivery options</p>
+    <button id="contact-vendor-btn">Contact Vendor</button>
+    <button id="view-receipt-btn">View Receipt</button>
+
+    <div id="vendor-cont-popup" class="vendor-cont-popup">
+      <div class="cont-info">
+        <p>Vendor Contact Information</p>
+        <img
+          id="vendor-btn-close"
+          src="./assets/images/btn-close.png"
+          alt="btn-close"
+        />
+      </div>
+      <div class="cont-phone">
+        <img src="./assets/images/btn-phone.png" alt="btn-phone" />
+        <p>(+134) 7069625</p>
+      </div>
+      <div class="cont-addr">
+        <img src="./assets/images/loc-icon.png" alt="loc-icon" />
+        <p>ShortStreet Bridgeton, United Kingdom</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="receipt-btn-popup" id="receipt-btn-popup">
+    <img
+      class="receipt-close-btn"
+      src="./assets/images/close-btn.png"
+      alt="close-btn"
+    />
+    <img
+      class="trxn-star-icon"
+      src="./assets/images/btn-star-icon.png"
+      alt="btn-star-icon"
+    />
+    <h3>Payment Success</h3>
+    <div>
+      <div class="trxn-hd">
+        <h4>Reference Number</h4>
+        <h4>Date</h4>
+        <h4>Time</h4>
+        <h4>Payment Method</h4>
+        <h4>Amount</h4>
+      </div>
+      <div class="trxn-dt">
+        <span>004561984411</span>
+        <span>April 24, 2024</span>
+        <span>09:32 PM</span>
+        <span>Debit Card</span>
+        <span>$380,000</span>
+      </div>
+    </div>
+
+    <div class="trxn-dn">
+      <div class="trxn-dn-img">
+        <img src="./assets/images/download-icon.png" alt="download-icon" />
+        <img src="./assets/images/download-icon.png" alt="download-icon" />
+      </div>
+      <div class="trxn-dn-format">
+        <p>Download as PDF Receipt</p>
+        <p>Download as Image</p>
+      </div>
+    </div>
+    <img
+      class="trxn-barcode"
+      src="./assets/images/bar-code.png"
+      alt="bar-code"
+    />
+  </div>
+</div>
